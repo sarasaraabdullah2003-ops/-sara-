@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sara abdullah</title>
+    
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      direction: rtl;
+      background: linear-gradient(120deg, #f9c5d1, #ffe0f0, #c5e1f9, #d9c5ff);
+      background-size: 400% 400%;
+      animation: moveBg 10s ease infinite;
+      color: #333;
+      transition: background 0.6s, color 0.6s;
+      overflow-x: hidden;
+    }
+
+    @keyframes moveBg {
+      from {background-position: 0 0;}
+      to {background-position: 400% 0;}
+    }
+
+    .container {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .left, .right {
+      flex: 1;
+      padding: 40px;
+    }
+
+    .left {
+      background: rgba(255, 255, 255, 0.8);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-left: 4px solid #ff7bc2;
+    }
+
+    .right {
+      background: rgba(255, 255, 255, 0.6);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .profile-pic {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      border: 4px solid #ffb6d9;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      font-size: 24px;
+      color: #d63384;
+      margin-bottom: 10px;
+    }
+
+    #clock {
+      font-size: 18px;
+      color: #ff4fa1;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    .mode-btn {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 25px;
+      background: #ffb6d9;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .mode-btn:hover {
+      background: #d63384;
+    }
+
+    /* skills */
+    .skill {
+      margin-bottom: 20px;
+    }
+
+    .skill-name {
+      margin-bottom: 5px;
+      font-weight: bold;
+      color: #d63384;
+    }
+
+    .bar {
+      width: 100%;
+      height: 10px;
+      background: #eee;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .progress {
+      height: 10px;
+      width: 0;
+      background: linear-gradient(90deg, #ff7bc2, #d63384);
+      border-radius: 10px;
+      transition: width 2s ease;
+    }
+
+    /* الوضع الليلي */
+    .dark {
+      background: linear-gradient(120deg, #2c003e, #3d155f, #4e185b, #2e0039);
+      color: #fbeaff;
+    }
+
+    .dark .left {
+      background: rgba(0,0,0,0.4);
+      border-left-color: #ff8ad8;
+    }
+
+    .dark .right {
+      background: rgba(255,255,255,0.1);
+    }
+
+    .dark .mode-btn {
+      background: #6d23b6;
+    }
+
+    /* 💝 بوكس المفاجأة */
+    .surprise-box {
+      position: relative;
+      margin: 50px auto;
+      width: 150px;
+      height: 150px;
+      background: linear-gradient(135deg, #ffb6d9, #d63384);
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(255, 105, 180, 0.6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-weight: bold;
+      font-size: 18px;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.3s;
+    }
+
+    .surprise-box:hover {
+      transform: scale(1.05);
+    }
+
+    .heart {
+      position: absolute;
+      color: #ff80b5;
+      font-size: 20px;
+      animation: floatUp 2s linear forwards;
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(-150px); }
+    }
+
+    .message {
+      position: absolute;
+      top: 180px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #ff7bc2;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 25px;
+      box-shadow: 0 0 10px rgba(255, 105, 180, 0.5);
+      display: none;
+      font-size: 16px;
+    }
+
+    @media (max-width: 768px) {
+      .container { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <button class="mode-btn" id="toggleMode">🌙 الوضع الليلي</button>
+
+  <div class="container">
+    <div class="left">
+      <img src="IMG-20250227-WA0019_(1)_(1)_(1).jpg" class="profile-pic" alt="صورة سارة">
+      <h1 id="typewriter"></h1>
+      <p>مبدعة في تصميم واجهات الويب 💻 ومهتمة بالجمال والتفاصيل الدقيقة ✨</p>
+      <div id="clock"></div>
+      <div class="surprise-box" id="box">🎁 اضغط هنا</div>
+      <div class="message" id="message">💖هل انا مبدعة فعلاً  دكتور؟ استمري وتألقّي ✨</div>
+    </div>
+
+    <div class="right">
+      <h2>مهاراتي التقنية</h2>
+      <div class="skill">
+        <div class="skill-name">HTML</div>
+        <div class="bar"><div class="progress" data-width="95%"></div></div>
+
+      </div>
+      <div class="skill">
+        <div class="skill-name">CSS</div>
+        <div class="bar"><div class="progress" data-width="90%"></div></div>
+      </div>
+      <div class="skill">
+        <div class="skill-name">JavaScript</div>
+        <div class="bar"><div class="progress" data-width="80%"></div></div>
+      </div>
+      <div class="skill">
+        <div class="skill-name">Python</div>
+        <div class="bar"><div class="progress" data-width="65%"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 💬 تأثير الكتابة
+    const text = "مرحبًا، أنا سارة عبد الله 🌸";
+    let i = 0;
+    function typeWriter() {
+      if (i < text.length) {
+        document.getElementById("typewriter").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 100);
+      }
+    }
+    window.onload = typeWriter;
+
+    // 🕒 الساعة
+    setInterval(() => {
+      const time = new Date().toLocaleTimeString("ar-EG");
+      document.getElementById("clock").innerText = time;
+    }, 1000);
+
+    // 📊 تعبئة المهارات
+    window.addEventListener("load", () => {
+      document.querySelectorAll(".progress").forEach(bar => {
+        bar.style.width = bar.getAttribute("data-width");
+      });
+    });
+
+    // 🌙 الوضع الليلي والنهاري
+    const toggleBtn = document.getElementById("toggleMode");
+    toggleBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      toggleBtn.textContent =
+        document.body.classList.contains("dark") ? "☀️ الوضع النهاري" : "🌙 الوضع الليلي";
+    });
+
+    // 🎁 بوكس المفاجأة
+    const box = document.getElementById("box");
+    const message = document.getElementById("message");
+
+    box.addEventListener("click", () => {
+      for (let i = 0; i < 10; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.style.left = Math.random() * 100 + "%";
+        heart.style.animationDuration = 2 + Math.random() * 2 + "s";
+        heart.innerHTML = "💖";
+        box.appendChild(heart);
+        setTimeout(() => heart.remove(), 2000);
+      }
+      message.style.display = "block";
+      setTimeout(() => (message.style.display = "none"), 3000);
+    });
+ 
+</script>
+
+    
+</body>
+</html>
